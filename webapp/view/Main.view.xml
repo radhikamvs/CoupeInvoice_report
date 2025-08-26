@@ -1,0 +1,161 @@
+<mvc:View controllerName="bcbsmn.com.coupeinvrpt.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table" height="100%">
+    <f:DynamicPage id="Main" headerExpanded="true" backgroundDesign="Solid">
+        <f:header>
+            <f:DynamicPageHeader id="header">
+                <f:content>
+                    <fb:FilterBar id="fbSummary" filterContainerWidth="7rem" search="onSearch" clear="onClear" showClearButton="true" showClearOnFB="true" useToolbar="false" showFilterConfiguration="false">
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem id="fgiDate" groupName="INTERNAL" name="date" label="Invoice Date" partOfCurrentVariant="true" visibleInFilterBar="true" mandatory="true">
+                                <fb:control>
+                                    <DateRangeSelection id="fcDate" displayFormat="MM/dd/yyyy" required="true" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="fgiPlan" groupName="INTERNAL" name="plan" label="Plan Name" partOfCurrentVariant="true" visibleInFilterBar="true">
+                                <fb:control>
+                                    <MultiComboBox id="fcPlan" items="{/PlansSet}">
+                                        <core:Item id="mcbPlan" key="{Key}" text="{Value}"/>
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="fgiClientname" groupName="INTERNAL" name="clientname" label="Client Name" partOfCurrentVariant="true" visibleInFilterBar="true">
+                                <fb:control>
+                                    <MultiComboBox id="fcClientnumber" items="{/ClientSet}" showSecondaryValues= "true">
+                                        <core:Item id="mcbClientnumber" key="{Key}" text="{Value}" />
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="fgiPlancode" groupName="INTERNAL" name="plancode" label="Product Name" partOfCurrentVariant="true" visibleInFilterBar="true">
+                                <fb:control>
+                                    <MultiComboBox id="fcProductcode" items="{/ProductsSet}">
+                                        <core:Item id="mcbProductcode" key="{Key}" text="{Value}"/>
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <t:Table id="Table" rows="{
+                    path: '/InvoiceDetailsSet',
+                    parameters: {
+                        operationMode: 'Client'
+                    }
+                }" visibleRowCount="16" enableCellFilter="true" threshold="500" alternateRowColors="true" selectionMode="None" ariaLabelledBy="title" enableBusyIndicator="true" busyIndicatorDelay="0">
+                <t:extension>
+                    <OverflowToolbar id="tlbar" style="Clear">
+                        <Title id="tTabHeader" level="H3" text="Results"/>
+                        <ToolbarSpacer id="spacer" />
+                        <Button id="bexcel" icon="sap-icon://excel-attachment" tooltip="Download Report to Excel" press="onExcelDownload"/>
+                    </OverflowToolbar>
+                </t:extension>
+                <t:columns>
+                    <t:Column id="colPlanno" tooltip="Plan Number">
+                        <Label id="lblPlanno" text="Plan Number" />
+                        <t:template>
+                            <Text id="txtPlanno" text="{PlanNumber}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colPlanname" tooltip="Plan Name">
+                        <Label id="lblPlanname" text="Plan Name" />
+                        <t:template>
+                            <Text id="txtPlanname" text="{PlanName}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colBelnr" tooltip="Invoice Number" filterProperty="Belnr">
+                        <Label id="lblBelnr" text="Invoice Number" />
+                        <t:template>
+                            <Text id="txtBelnr" text="{Belnr}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colInvDate" tooltip="Invoice Date">
+                        <Label id="lblInvDate" text="Invoice Date" />
+                        <t:template>
+                            <Text id="txtInvDate" text="{ path: 'InvoiceDate', type : 'sap.ui.model.odata.type.DateTime', constraints : {displayFormat : 'Date'}, formatOptions: { pattern: 'MM/dd/yyyy', UTC: true }}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colCovMonth" tooltip="Coverage Month">
+                        <Label id="lblCovMonth" text="Coverage Month" />
+                        <t:template>
+                            <Text id="txtCovMonth" text="{CoverageMonth}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colClientno" tooltip="Client Number">
+                        <Label id="lblClientno" text="Client Number" />
+                        <t:template>
+                            <Text id="txtClientno" text="{ClientNumber}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colClientname" tooltip="Client Name">
+                        <Label id="lblClientname" text="Client Name" />
+                        <t:template>
+                            <Text id="txtClientname" text="{ClientName}" wrapping="true"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colProductcode" tooltip="Product Code">
+                        <Label id="lblProductcode" text="Product Code" />
+                        <t:template>
+                            <Text id="txtProductcode" text="{ProductCode}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colProductname" tooltip="Product Name">
+                        <Label id="lblProductname" text="Product Name" />
+                        <t:template>
+                            <Text id="txtProductname" text="{ProductName}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colPrctr" tooltip="Profit Center">
+                        <Label id="lblPrctr" text="Profit Center" />
+                        <t:template>
+                            <Text id="txtPrctr" text="{Prctr}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colEffDate" tooltip="Effective Date">
+                        <Label id="lblEffDate" text="Effective Date" />
+                        <t:template>
+                            <Text id="txtEffDate" text="{ path: 'EffectiveDate', type : 'sap.ui.model.odata.type.DateTime', constraints : {displayFormat : 'Date'}, formatOptions: { pattern: 'MM/dd/yyyy', UTC: true }}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colCount" tooltip="Subscriber Count">
+                        <Label id="lblCount" text="Subscriber Count" />
+                        <t:template>
+                            <Text id="txtCount" text="{SubCount}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colRate" tooltip="Rate" hAlign="End">
+                        <Label id="lblRate" text="Rate"/>
+                        <t:template>
+                            <Text id="txtRate" text="{ path: 'Rate', type:'sap.ui.model.type.Float'}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colAmount" tooltip="Amount" hAlign="End">
+                        <Label id="lblAmount" text="Amount"/>
+                        <t:template>
+                            <Text id="txtAmount" text="{ path: 'Amount', type:'sap.ui.model.type.Float'}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colRetro" tooltip="Retro Activity">
+                        <Label id="lblRetro" text="Retro Activity" />
+                        <t:template>
+                            <Text id="txtRetro" text="{RetroInd}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colGjahr" tooltip="Fiscal Year">
+                        <Label id="lblGjahr" text="Fiscal Year" />
+                        <t:template>
+                            <Text id="txtGjahr" text="{Gjahr}"/>
+                        </t:template>
+                    </t:Column>
+                </t:columns>
+            </t:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

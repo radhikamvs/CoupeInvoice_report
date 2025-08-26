@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: bcbsmn.com.coupeinvrpt
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: DV1
+          url: http://vhbcbdv1ci.hec.bcbsmn.com:44300
+        app:
+          name: ZFI_COUPE_INVRP
+          description: Coupe Blue Partner Invoice Detail
+          package: ZDEV
+          transport: DV1K917758
+        exclude:
+          - /test/
